@@ -1,0 +1,20 @@
+#
+# @lc app=leetcode.cn id=230 lang=python3
+#
+# [230] 二叉搜索树中第 K 小的元素
+#
+# Definition for a binary tree node.
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+from typing import Optional
+# @lc code=start
+
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int: 
+        in
+        
+# @lc code=end
+
