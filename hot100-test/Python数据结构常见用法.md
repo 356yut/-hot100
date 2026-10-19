@@ -614,6 +614,54 @@ s.find("code")  # 找不到返回 -1
 s.count("e")    # 统计字符出现次数
 ```
 
+### 遍历字符串
+
+字符串可以像列表一样按下标访问。只需要读取字符时，直接遍历字符；需要下标时使用 `enumerate`，需要修改字符时通常先转成列表。
+
+```python
+s = "abc"
+
+# 直接遍历字符
+for ch in s:
+    print(ch)
+
+# 同时获取下标和字符
+for i, ch in enumerate(s):
+    print(i, ch)
+
+# 按下标遍历
+for i in range(len(s)):
+    print(s[i])
+```
+
+### 数字字符串转换为数字列表
+
+如果字符串的每个字符都表示一个数字，可以用 `map(int, s)` 将每个字符转换为整数，再用 `list` 得到列表。
+
+```python
+s = "12345"
+digits = list(map(int, s))
+# [1, 2, 3, 4, 5]
+```
+
+等价的列表推导式写法如下，更直观，也方便在转换时增加条件：
+
+```python
+s = "12345"
+digits = [int(ch) for ch in s]
+# [1, 2, 3, 4, 5]
+```
+
+如果字符串表示的是由分隔符分开的多个整数（可能包含多位数），应先 `split` 再逐项转换：
+
+```python
+s = "12,305,-7"
+nums = list(map(int, s.split(",")))
+# [12, 305, -7]
+```
+
+注意：`list("12345")` 得到的是字符列表 `['1', '2', '3', '4', '5']`，元素仍然是字符串，不是整数。
+
 ### 分割和拼接
 
 ```python
@@ -621,6 +669,78 @@ text = "a,b,c"
 parts = text.split(",")     # ['a', 'b', 'c']
 
 result = "-".join(parts)    # 'a-b-c'
+```
+
+#### 使用 `+` 拼接字符串
+
+`+` 表示将两个字符串首尾相接，适合给当前字符串追加一个字符或一小段字符串。
+
+```python
+cur_res = "ad"
+c = "g"
+
+new_res = cur_res + c
+# "adg"
+```
+
+回溯中经常使用这种写法生成下一层的路径。因为 `str` 不可变，`cur_res + c` 会创建一个新字符串，不会修改当前层的 `cur_res`。
+
+```python
+def backtrack(i, cur_res):
+    if i == len(digits):
+        res.append(cur_res)
+        return
+
+    for c in chars_list[int(digits[i])]:
+        backtrack(i + 1, cur_res + c)
+```
+
+#### 使用 `join()` 连接多个字符串
+
+`join()` 的格式是：
+
+```python
+"分隔符".join(字符串序列)
+```
+
+它会用调用 `join()` 的字符串作为分隔符，把序列中的多个字符串连接起来。
+
+```python
+parts = ["a", "b", "c"]
+
+"".join(parts)     # "abc"
+"-".join(parts)    # "a-b-c"
+",".join(parts)    # "a,b,c"
+```
+
+注意不要把 `join()` 当成“向字符串末尾追加字符”：
+
+```python
+cur_res = "ad"
+c = "g"
+
+cur_res.join(c)    # "g"，不是 "adg"
+cur_res + c        # "adg"
+```
+
+原因是 `cur_res.join(c)` 表示“使用 `cur_res` 作为分隔符，连接可迭代对象 `c` 中的字符”。当 `c` 只有一个字符时，没有需要插入分隔符的位置，所以结果仍然只是 `"g"`。
+
+```python
+"ad".join("g")     # "g"
+"ad".join("gh")    # "gadh"
+```
+
+简单区分：
+
+- 追加一个字符或字符串：使用 `原字符串 + 新字符串`。
+- 将一组字符串统一连接起来：使用 `"分隔符".join(字符串序列)`。
+- `join()` 中的元素必须都是字符串；如果是数字，需要先转换。
+
+```python
+nums = [1, 2, 3]
+
+"".join(map(str, nums))      # "123"
+",".join(map(str, nums))     # "1,2,3"
 ```
 
 ### 字符串不可变
